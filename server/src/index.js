@@ -15,6 +15,13 @@ mongoose.connect(MONGO_URI)
   .then(()=>console.log("MongoDB connected"))
   .catch(err=>console.error("MongoDB error:", err));
 
+// --- Root route ---
+app.get("/", (_req, res) => {
+  res.send("✅ API is running. Try /health");
+});
+
+
+
 // --- Health route ---
 app.get("/health", (req,res)=> res.json({ ok: true }));
 
